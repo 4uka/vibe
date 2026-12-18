@@ -31,7 +31,14 @@ export function ServiceGallery({ onOpenBooking }: ServiceGalleryProps) {
               onClick={() => onOpenBooking(`${card.title} (${card.priceFrom})`)}
             >
               <div className="vk-card-media">
-                <img src={card.image} alt={`${card.title} — лазерная эпиляция в студии Вайб`} loading="lazy" />
+                <img
+                  src={card.image}
+                  alt={`${card.title} — лазерная эпиляция в студии Вайб`}
+                  width={640}
+                  height={824}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="vk-card-price-pill">{card.priceFrom}</span>
               </div>
               <div className="vk-card-body">

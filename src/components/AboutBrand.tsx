@@ -16,9 +16,12 @@ export function AboutBrand() {
       <div className="container about-grid">
         <div className="about-photo-wrap">
           <img
-            src="./images/studio-interior.jpg"
+            src="./images/studio-interior.webp"
             alt="Интерьер студии лазерной эпиляции Вайб в Саратове"
+            width={1152}
+            height={864}
             loading="lazy"
+            decoding="async"
           />
           <div className="about-logo-stamp">
             <img src="./brand/logo-horiz-pink.svg" alt="вайб" />

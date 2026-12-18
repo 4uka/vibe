@@ -57,8 +57,12 @@ export function Hero({ onOpenBooking }: HeroProps) {
         <div className="hero-visual">
           <div className="hero-arch-frame">
             <img
-              src="./images/hero-studio.jpg"
+              src="./images/hero-studio.webp"
               alt="Студия лазерной эпиляции Вайб в Саратове — нежность и гладкость кожи"
+              width={864}
+              height={1152}
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
