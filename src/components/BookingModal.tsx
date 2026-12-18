@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { ArrowUpRight, MessageCircle, Phone, Send, X } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 
 interface BookingModalProps {
@@ -9,16 +9,6 @@ interface BookingModalProps {
 }
 
 export function BookingModal({ isOpen, initialService, onClose }: BookingModalProps) {
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [note, setNote] = useState(initialService);
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    setNote(initialService);
-    setSubmitted(false);
-  }, [initialService, isOpen]);
-
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -37,10 +27,10 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
+  const messageText = initialService
+    ? `Здравствуйте! Хочу записаться в студию «Вайб» на: ${initialService}`
+    : 'Здравствуйте! Хочу записаться в студию «Вайб» в Саратове.';
+  const whatsappUrl = `https://wa.me/${STUDIO_INFO.whatsappPhone}?text=${encodeURIComponent(messageText)}`;
 
   return (
     <div
@@ -78,7 +68,7 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
           Запись в «Вайб»
         </h2>
         <p style={{ margin: 0, fontSize: 14.5, color: 'var(--text-muted)' }}>
-          Выберите удобное время напрямую в DIKIDI или оставьте контакты — мы перезвоним и подберём окно.
+          Выберите удобное окно в DIKIDI за 30 секунд или напишите нам в мессенджер — поможем с подбором комплекса и ответим на вопросы.
         </p>
 
         {initialService && (
@@ -92,84 +82,57 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary"
-          style={{ width: '100%', marginTop: 14 }}
+          style={{ width: '100%', marginTop: 16 }}
         >
           <span>Перейти к выбору времени в DIKIDI</span>
           <ArrowUpRight size={17} />
         </a>
 
-        <div className="modal-divider">или оставьте заявку на звонок</div>
+        <div className="modal-divider">или свяжитесь с нами напрямую</div>
 
-        {submitted ? (
-          <div
-            style={{
-              backgroundColor: 'var(--blush-soft)',
-              borderRadius: 'var(--radius-md)',
-              padding: '22px 18px',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 10,
-            }}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+          <a
+            href={STUDIO_INFO.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-blush"
+            style={{ padding: '12px 16px', fontSize: 14 }}
           >
-            <CheckCircle2 size={36} color="var(--charcoal-deep)" />
-            <strong style={{ fontSize: 17, color: 'var(--charcoal-deep)' }}>
-              Заявка принята, {name || 'спасибо'}!
-            </strong>
-            <p style={{ margin: 0, fontSize: 14, color: 'var(--text-muted)' }}>
-              Администратор студии «Вайб» свяжется с вами по номеру {phone}. Также вы всегда можете записаться напрямую по телефону{' '}
-              <a href={STUDIO_INFO.phoneHref} style={{ fontWeight: 600, textDecoration: 'underline' }}>
-                {STUDIO_INFO.phoneDisplay}
-              </a>
-              .
-            </p>
-            <button type="button" className="btn btn-outline" onClick={onClose} style={{ marginTop: 6 }}>
-              Закрыть
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <div className="form-field">
-              <label htmlFor="booking-name">Ваше имя</label>
-              <input
-                id="booking-name"
-                type="text"
-                required
-                placeholder="Например, Анна"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
+            <Send size={16} />
+            <span>Telegram</span>
+          </a>
 
-            <div className="form-field">
-              <label htmlFor="booking-phone">Телефон</label>
-              <input
-                id="booking-phone"
-                type="tel"
-                required
-                placeholder="+7 (927) ___-__-__"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline"
+            style={{ padding: '12px 16px', fontSize: 14 }}
+          >
+            <MessageCircle size={16} />
+            <span>WhatsApp</span>
+          </a>
+        </div>
 
-            <div className="form-field">
-              <label htmlFor="booking-note">Зона или комплекс</label>
-              <textarea
-                id="booking-note"
-                rows={2}
-                placeholder="Комплекс M, подмышки, консультация..."
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-              />
-            </div>
+        <a
+          href={STUDIO_INFO.phoneHref}
+          className="btn btn-outline"
+          style={{ width: '100%', marginTop: 10, padding: '12px 16px', fontSize: 14 }}
+        >
+          <Phone size={16} />
+          <span>Позвонить {STUDIO_INFO.phoneDisplay}</span>
+        </a>
 
-            <button type="submit" className="btn btn-blush" style={{ width: '100%' }}>
-              Жду звонка администратора
-            </button>
-          </form>
-        )}
+        <p
+          style={{
+            margin: '16px 0 0',
+            fontSize: 12.5,
+            color: 'var(--text-muted)',
+            textAlign: 'center',
+          }}
+        >
+          {STUDIO_INFO.addressShort}, 3 этаж · {STUDIO_INFO.hours}
+        </p>
       </div>
     </div>
   );

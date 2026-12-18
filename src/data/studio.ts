@@ -71,6 +71,8 @@ export const STUDIO_INFO = {
   addressFull: 'г. Саратов, Заводской район, пл. им. Орджоникидзе Г. К., 1в, 3 этаж',
   phoneDisplay: '+7 (927) 138-76-66',
   phoneHref: 'tel:+79271387666',
+  telegramUrl: 'https://t.me/+79271387666',
+  whatsappPhone: '79271387666',
   hours: 'Ежедневно, 10:00 – 19:00',
   dikidiUrl: 'https://dikidi.ru/1977698?p=0.pi',
   yandexMapsUrl:
