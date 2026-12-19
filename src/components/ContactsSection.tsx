@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CalendarCheck, Check, Clock, Copy, MapPin, Phone } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
+import { StudioMap } from './StudioMap';
 
 export function ContactsSection() {
   const [copied, setCopied] = useState(false);
@@ -109,12 +110,7 @@ export function ContactsSection() {
           </div>
 
           <div className="map-frame-wrap">
-            <iframe
-              title="Студия лазерной эпиляции Вайб на карте Саратова"
-              src={STUDIO_INFO.yandexMapEmbedUrl}
-              loading="lazy"
-              allowFullScreen
-            />
+            <StudioMap />
           </div>
         </div>
       </div>

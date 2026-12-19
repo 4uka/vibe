@@ -1496,22 +1496,255 @@ button {
   isolation: isolate;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-blush);
   min-height: 420px;
   background-color: var(--bg-cream-alt);
   box-shadow: var(--shadow-soft);
 }
 
-.map-frame-wrap iframe {
+.vibe-map-shell {
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 420px;
-  border: 0;
-  display: block;
 }
 
-body.modal-open .map-frame-wrap iframe {
-  display: none;
+.vibe-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  background-color: var(--bg-cream);
+  font-family: var(--font-body);
+}
+
+/* Warm milk-cream & soft dusty-blush editorial toning for map tiles */
+.vibe-map-canvas .leaflet-tile-pane {
+  filter: grayscale(0.86) sepia(0.24) brightness(1.03) contrast(0.92) hue-rotate(-14deg) saturate(0.75);
+}
+
+.vibe-map-canvas .leaflet-control-zoom {
+  border: 1px solid var(--border-blush) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft) !important;
+  margin: 14px !important;
+}
+
+.vibe-map-canvas .leaflet-control-zoom a {
+  background-color: rgba(249, 246, 241, 0.96) !important;
+  color: var(--charcoal-deep) !important;
+  border-bottom-color: var(--border-soft) !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 34px !important;
+  font-weight: 600 !important;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.vibe-map-canvas .leaflet-control-zoom a:hover {
+  background-color: var(--charcoal) !important;
+  color: var(--blush) !important;
+}
+
+.vibe-map-canvas .leaflet-control-attribution {
+  background: rgba(249, 246, 241, 0.78) !important;
+  color: var(--text-muted) !important;
+  font-size: 10.5px !important;
+  padding: 2px 8px !important;
+  border-top-left-radius: 8px;
+}
+
+.vibe-map-canvas .leaflet-control-attribution a {
+  color: var(--charcoal) !important;
+}
+
+/* Branded teardrop pin with real «Вайб» flower logo */
+.vibe-map-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.vibe-map-pin {
+  position: relative;
+  width: 58px;
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.vibe-pin-pulse {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(242, 208, 206, 0.55);
+  transform: translateX(-50%);
+  animation: vibePinPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes vibePinPulse {
+  0% {
+    transform: translateX(-50%) scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: translateX(-50%) scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.65);
+    opacity: 0;
+  }
+}
+
+.vibe-pin-body {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50% 50% 50% 6px;
+  transform: rotate(-45deg);
+  background-color: var(--charcoal);
+  border: 3px solid var(--blush);
+  box-shadow: 0 12px 24px rgba(50, 50, 50, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.vibe-map-pin:hover .vibe-pin-body {
+  transform: rotate(-45deg) scale(1.06);
+}
+
+.vibe-pin-body img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  transform: rotate(45deg);
+}
+
+.vibe-pin-label {
+  position: absolute;
+  bottom: -14px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(74, 74, 74, 0.94);
+  color: var(--blush);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(50, 50, 50, 0.2);
+}
+
+/* Custom Brand Popup */
+.vibe-map-canvas .leaflet-popup-content-wrapper {
+  background-color: var(--bg-cream);
+  color: var(--charcoal-deep);
+  border: 1px solid var(--border-blush);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(50, 50, 50, 0.16);
+}
+
+.vibe-map-canvas .leaflet-popup-tip {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-blush);
+}
+
+.vibe-map-canvas .leaflet-popup-content {
+  margin: 14px 16px;
+}
+
+.vibe-map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 195px;
+  font-family: var(--font-body);
+}
+
+.vibe-popup-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--charcoal-deep);
+}
+
+.vibe-popup-brand img {
+  width: 18px;
+  height: 19px;
+  object-fit: contain;
+}
+
+.vibe-popup-addr {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.vibe-popup-hours {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.vibe-popup-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.vibe-popup-links a {
+  flex: 1;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--charcoal);
+  color: var(--bg-cream);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.vibe-popup-links a:hover {
+  background-color: var(--charcoal-deep);
+  color: var(--blush);
+}
+
+.vibe-map-floating-route {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(74, 74, 74, 0.94);
+  color: var(--blush);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid rgba(242, 208, 206, 0.45);
+  box-shadow: 0 10px 24px rgba(50, 50, 50, 0.22);
+  backdrop-filter: blur(8px);
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.vibe-map-floating-route:hover {
+  background-color: var(--charcoal-deep);
+  transform: translateY(-2px);
 }
 
 /* Footer */
