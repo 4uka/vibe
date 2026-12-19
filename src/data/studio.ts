@@ -9,6 +9,7 @@ export interface ComplexOffer {
   duration: string;
   badge?: string;
   featured?: boolean;
+  dikidiServiceId?: number;
 }
 
 export interface ZoneItem {
@@ -17,6 +18,7 @@ export interface ZoneItem {
   category: 'face-body' | 'bikini' | 'arms-legs';
   price: number;
   duration: string;
+  dikidiServiceId?: number;
 }
 
 export interface VkServiceCard {
@@ -27,6 +29,7 @@ export interface VkServiceCard {
   priceFrom: string;
   duration: string;
   isDarkGraphic?: boolean;
+  dikidiServiceId?: number;
 }
 
 export interface BrandElement {
@@ -43,6 +46,7 @@ export interface PromoItem {
   description: string;
   actionLabel: string;
   servicePrefill: string;
+  dikidiServiceId?: number;
 }
 
 export interface ReviewItem {
@@ -84,6 +88,18 @@ export const STUDIO_INFO = {
     'https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2%2C+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C+%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8+%D0%93.%D0%9A.+%D0%9E%D1%80%D0%B4%D0%B6%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8%D0%B4%D0%B7%D0%B5%2C+1%D0%92&z=16',
 };
 
+export function getDikidiProfileUrl(serviceId?: number): string {
+  return serviceId
+    ? `https://dikidi.ru/profile/vibe_1977698/#create-record-service-${serviceId}`
+    : STUDIO_INFO.dikidiUrl;
+}
+
+export function getDikidiRecordUrl(serviceId?: number): string {
+  return serviceId
+    ? `https://dikidi.ru/record/1977698?st_m=2&ss_s=${serviceId}`
+    : STUDIO_INFO.dikidiRecordUrl;
+}
+
 export const VK_SERVICE_CARDS: VkServiceCard[] = [
   {
     id: 'body-full',
@@ -99,7 +115,8 @@ export const VK_SERVICE_CARDS: VkServiceCard[] = [
     subtitle: 'Голени и бёдра — бархатная кожа каждый день',
     image: './vk-cards/legs-full.webp',
     priceFrom: '1 800 ₽',
-    duration: '40 мин',
+    duration: '30 мин',
+    dikidiServiceId: 22930747,
   },
   {
     id: 'bikini-deep',
@@ -107,7 +124,8 @@ export const VK_SERVICE_CARDS: VkServiceCard[] = [
     subtitle: 'Деликатное охлаждение и бережная работа мастера',
     image: './vk-cards/bikini-deep.webp',
     priceFrom: '1 200 ₽',
-    duration: '25 мин',
+    duration: '30 мин',
+    dikidiServiceId: 22930761,
   },
   {
     id: 'arms-elbow',
@@ -115,8 +133,9 @@ export const VK_SERVICE_CARDS: VkServiceCard[] = [
     subtitle: 'Лёгкость и комфорт для открытых образов',
     image: './vk-cards/arms-elbow.webp',
     priceFrom: '800 ₽',
-    duration: '20 мин',
+    duration: '30 мин',
     isDarkGraphic: true,
+    dikidiServiceId: 22930724,
   },
 ];
 
@@ -156,7 +175,8 @@ export const COMPLEXES: ComplexOffer[] = [
     zoneIds: ['underarms', 'shins'],
     price: 1400,
     regularPrice: 1600,
-    duration: '35 мин',
+    duration: '30 мин',
+    dikidiServiceId: 22549234,
   },
   {
     id: 'complex-m',
@@ -166,8 +186,9 @@ export const COMPLEXES: ComplexOffer[] = [
     zoneIds: ['underarms', 'bikini-total'],
     price: 1700,
     regularPrice: 2100,
-    duration: '35 мин',
+    duration: '30 мин',
     badge: 'Хит',
+    dikidiServiceId: 22549251,
   },
   {
     id: 'complex-l',
@@ -177,8 +198,9 @@ export const COMPLEXES: ComplexOffer[] = [
     zoneIds: ['underarms', 'bikini-total', 'shins'],
     price: 2800,
     regularPrice: 3100,
-    duration: '55 мин',
+    duration: '45 мин',
     badge: 'Выбор гостей',
+    dikidiServiceId: 22549284,
   },
   {
     id: 'complex-xl',
@@ -188,9 +210,10 @@ export const COMPLEXES: ComplexOffer[] = [
     zoneIds: ['underarms', 'bikini-total', 'legs-full'],
     price: 3500,
     regularPrice: 3900,
-    duration: '70 мин',
+    duration: '60 мин',
     badge: 'Максимум',
     featured: true,
+    dikidiServiceId: 22549302,
   },
 ];
 
@@ -201,22 +224,22 @@ export const ZONE_CATEGORIES: { id: ZoneItem['category']; label: string }[] = [
 ];
 
 export const SINGLE_ZONES: ZoneItem[] = [
-  { id: 'belly-line', name: 'Дорожка на животе', category: 'face-body', price: 200, duration: '10 мин' },
-  { id: 'face-zone', name: 'Лицо (одна зона)', category: 'face-body', price: 300, duration: '15 мин' },
-  { id: 'lower-back', name: 'Поясница', category: 'face-body', price: 400, duration: '15 мин' },
-  { id: 'underarms', name: 'Подмышки', category: 'face-body', price: 600, duration: '15 мин' },
-  { id: 'glutes', name: 'Ягодицы', category: 'face-body', price: 600, duration: '20 мин' },
+  { id: 'belly-line', name: 'Дорожка на животе', category: 'face-body', price: 200, duration: '20 мин', dikidiServiceId: 22930837 },
+  { id: 'face-zone', name: 'Лицо (одна зона)', category: 'face-body', price: 300, duration: '10 мин', dikidiServiceId: 22874660 },
+  { id: 'lower-back', name: 'Поясница', category: 'face-body', price: 400, duration: '30 мин', dikidiServiceId: 22930842 },
+  { id: 'underarms', name: 'Подмышки', category: 'face-body', price: 600, duration: '20 мин', dikidiServiceId: 22930834 },
+  { id: 'glutes', name: 'Ягодицы', category: 'face-body', price: 600, duration: '30 мин', dikidiServiceId: 22930846 },
   { id: 'body-full', name: 'Тело полностью', category: 'face-body', price: 4500, duration: '90 мин' },
 
-  { id: 'bikini-classic', name: 'Бикини классика', category: 'bikini', price: 900, duration: '20 мин' },
-  { id: 'bikini-deep', name: 'Бикини глубокое', category: 'bikini', price: 1200, duration: '25 мин' },
-  { id: 'bikini-total', name: 'Бикини тотал', category: 'bikini', price: 1500, duration: '30 мин' },
+  { id: 'bikini-classic', name: 'Бикини классика', category: 'bikini', price: 900, duration: '30 мин', dikidiServiceId: 22930755 },
+  { id: 'bikini-deep', name: 'Бикини глубокое', category: 'bikini', price: 1200, duration: '30 мин', dikidiServiceId: 22930761 },
+  { id: 'bikini-total', name: 'Бикини тотал', category: 'bikini', price: 1500, duration: '30 мин', dikidiServiceId: 22930770 },
 
-  { id: 'arms-elbow', name: 'Руки до локтя', category: 'arms-legs', price: 800, duration: '20 мин' },
-  { id: 'shins', name: 'Голени', category: 'arms-legs', price: 1000, duration: '25 мин' },
-  { id: 'thighs', name: 'Бёдра', category: 'arms-legs', price: 1100, duration: '25 мин' },
-  { id: 'arms-full', name: 'Руки полностью', category: 'arms-legs', price: 1300, duration: '30 мин' },
-  { id: 'legs-full', name: 'Ноги полностью', category: 'arms-legs', price: 1800, duration: '40 мин' },
+  { id: 'arms-elbow', name: 'Руки до локтя', category: 'arms-legs', price: 800, duration: '30 мин', dikidiServiceId: 22930724 },
+  { id: 'shins', name: 'Голени', category: 'arms-legs', price: 1000, duration: '30 мин', dikidiServiceId: 22930737 },
+  { id: 'thighs', name: 'Бёдра', category: 'arms-legs', price: 1100, duration: '30 мин', dikidiServiceId: 22930740 },
+  { id: 'arms-full', name: 'Руки полностью', category: 'arms-legs', price: 1300, duration: '25 мин', dikidiServiceId: 22930733 },
+  { id: 'legs-full', name: 'Ноги полностью', category: 'arms-legs', price: 1800, duration: '30 мин', dikidiServiceId: 22930747 },
 ];
 
 export const PROMOS: PromoItem[] = [
@@ -227,6 +250,7 @@ export const PROMOS: PromoItem[] = [
     description: 'Выбирайте сочетание самых нужных зон и экономьте на каждом визите по сравнению с отдельным прайсом.',
     actionLabel: 'Выбрать комплекс',
     servicePrefill: 'Комплекс M (Подмышки + Бикини тотал)',
+    dikidiServiceId: 22549251,
   },
   {
     id: 'promo-subscription',

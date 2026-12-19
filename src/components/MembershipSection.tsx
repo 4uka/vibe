@@ -3,7 +3,7 @@ import { RotateCw } from 'lucide-react';
 import { PROMOS, STUDIO_INFO } from '../data/studio';
 
 interface MembershipSectionProps {
-  onOpenBooking: (serviceLabel?: string) => void;
+  onOpenBooking: (serviceLabel?: string, dikidiServiceId?: number) => void;
 }
 
 const COURSE_OPTIONS = [5, 8, 10] as const;
@@ -179,7 +179,7 @@ export function MembershipSection({ onOpenBooking }: MembershipSectionProps) {
                 <button
                   type="button"
                   className="btn-vk-arrow"
-                  onClick={() => onOpenBooking(promo.servicePrefill)}
+                  onClick={() => onOpenBooking(promo.servicePrefill, promo.dikidiServiceId)}
                 >
                   <span className="vk-arrow-line" aria-hidden="true" />
                   <span>{promo.actionLabel}</span>

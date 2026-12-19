@@ -1,7 +1,7 @@
 import { VK_SERVICE_CARDS } from '../data/studio';
 
 interface ServiceGalleryProps {
-  onOpenBooking: (serviceLabel?: string) => void;
+  onOpenBooking: (serviceLabel?: string, dikidiServiceId?: number) => void;
 }
 
 export function ServiceGallery({ onOpenBooking }: ServiceGalleryProps) {
@@ -28,7 +28,7 @@ export function ServiceGallery({ onOpenBooking }: ServiceGalleryProps) {
               key={card.id}
               type="button"
               className="vk-service-card"
-              onClick={() => onOpenBooking(`${card.title} (${card.priceFrom})`)}
+              onClick={() => onOpenBooking(`${card.title} (${card.priceFrom})`, card.dikidiServiceId)}
             >
               <div className="vk-card-media">
                 <img

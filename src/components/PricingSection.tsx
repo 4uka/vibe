@@ -9,7 +9,7 @@ import {
 } from '../data/studio';
 
 interface PricingSectionProps {
-  onOpenBooking: (serviceLabel?: string) => void;
+  onOpenBooking: (serviceLabel?: string, dikidiServiceId?: number) => void;
 }
 
 function formatPrice(val: number): string {
@@ -55,7 +55,8 @@ export function PricingSection({ onOpenBooking }: PricingSectionProps) {
       return;
     }
     const label = `${selectedZones.map((z) => z.name).join(' + ')} (${formatPrice(zonesTotal)})`;
-    onOpenBooking(label);
+    const singleServiceId = selectedZones.length === 1 ? selectedZones[0].dikidiServiceId : undefined;
+    onOpenBooking(label, singleServiceId);
   };
 
   return (
@@ -140,7 +141,12 @@ export function PricingSection({ onOpenBooking }: PricingSectionProps) {
                   <button
                     type="button"
                     className={`btn ${c.featured ? 'btn-blush' : 'btn-primary'}`}
-                    onClick={() => onOpenBooking(`${c.title}: ${c.zonesText} — ${formatPrice(c.price)}`)}
+                    onClick={() =>
+                      onOpenBooking(
+                        `${c.title}: ${c.zonesText} — ${formatPrice(c.price)}`,
+                        c.dikidiServiceId,
+                      )
+                    }
                   >
                     Записаться
                   </button>
@@ -218,6 +224,7 @@ export function PricingSection({ onOpenBooking }: PricingSectionProps) {
                         onClick={() =>
                           onOpenBooking(
                             `${betterComplex.title}: ${betterComplex.zonesText} — ${formatPrice(betterComplex.price)}`,
+                            betterComplex.dikidiServiceId,
                           )
                         }
                       >

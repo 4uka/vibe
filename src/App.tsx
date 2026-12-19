@@ -14,9 +14,11 @@ import { BookingModal } from './components/BookingModal';
 export function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+  const [selectedServiceId, setSelectedServiceId] = useState<number | undefined>(undefined);
 
-  const handleOpenBooking = (serviceLabel = '') => {
+  const handleOpenBooking = (serviceLabel = '', dikidiServiceId?: number) => {
     setSelectedService(serviceLabel);
+    setSelectedServiceId(dikidiServiceId);
     setBookingOpen(true);
   };
 
@@ -37,6 +39,7 @@ export function App() {
       <BookingModal
         isOpen={bookingOpen}
         initialService={selectedService}
+        dikidiServiceId={selectedServiceId}
         onClose={() => setBookingOpen(false)}
       />
     </>

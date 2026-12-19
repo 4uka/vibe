@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
 import { ArrowUpRight, MessageCircle, Phone, Send, X } from 'lucide-react';
-import { STUDIO_INFO } from '../data/studio';
+import { getDikidiProfileUrl, getDikidiRecordUrl, STUDIO_INFO } from '../data/studio';
 
 interface BookingModalProps {
   isOpen: boolean;
   initialService: string;
+  dikidiServiceId?: number;
   onClose: () => void;
 }
 
-export function BookingModal({ isOpen, initialService, onClose }: BookingModalProps) {
+export function BookingModal({ isOpen, initialService, dikidiServiceId, onClose }: BookingModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -31,6 +32,9 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
     ? `Здравствуйте! Хочу записаться в студию «Вайб» на: ${initialService}`
     : 'Здравствуйте! Хочу записаться в студию «Вайб» в Саратове.';
   const whatsappUrl = `https://wa.me/${STUDIO_INFO.whatsappPhone}?text=${encodeURIComponent(messageText)}`;
+
+  const dikidiHref = getDikidiProfileUrl(dikidiServiceId);
+  const dikidiRecordUrl = getDikidiRecordUrl(dikidiServiceId);
 
   return (
     <div
@@ -78,7 +82,7 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
         )}
 
         <a
-          href={STUDIO_INFO.dikidiUrl}
+          href={dikidiHref}
           className="btn btn-primary"
           style={{ width: '100%', marginTop: 16 }}
           onClick={(e) => {
@@ -87,7 +91,7 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
               e.stopPropagation();
               onClose();
               window.setTimeout(() => {
-                window.dikidi?.openModal?.(STUDIO_INFO.dikidiRecordUrl, {
+                window.dikidi?.openModal?.(dikidiRecordUrl, {
                   home: '0',
                   start: '3',
                   mode: 'website',
@@ -98,7 +102,11 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
             }
           }}
         >
-          <span>Перейти к выбору времени в DIKIDI</span>
+          <span>
+            {dikidiServiceId
+              ? 'Выбрать время для этой услуги в DIKIDI'
+              : 'Перейти к выбору времени в DIKIDI'}
+          </span>
           <ArrowUpRight size={17} />
         </a>
 
