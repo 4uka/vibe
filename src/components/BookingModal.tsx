@@ -79,10 +79,24 @@ export function BookingModal({ isOpen, initialService, onClose }: BookingModalPr
 
         <a
           href={STUDIO_INFO.dikidiUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           className="btn btn-primary"
           style={{ width: '100%', marginTop: 16 }}
+          onClick={(e) => {
+            if (window.dikidi?.openModal) {
+              e.preventDefault();
+              e.stopPropagation();
+              onClose();
+              window.setTimeout(() => {
+                window.dikidi?.openModal?.(STUDIO_INFO.dikidiRecordUrl, {
+                  home: '0',
+                  start: '3',
+                  mode: 'website',
+                  backdrop: '1',
+                  domain: 'dikidi.ru',
+                });
+              }, 30);
+            }
+          }}
         >
           <span>Перейти к выбору времени в DIKIDI</span>
           <ArrowUpRight size={17} />

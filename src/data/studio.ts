@@ -74,7 +74,8 @@ export const STUDIO_INFO = {
   telegramUrl: 'https://t.me/+79271387666',
   whatsappPhone: '79271387666',
   hours: 'Ежедневно, 10:00 – 19:00',
-  dikidiUrl: 'https://dikidi.ru/1977698?p=0.pi',
+  dikidiUrl: 'https://dikidi.ru/profile/vibe_1977698/#create-record',
+  dikidiRecordUrl: 'https://dikidi.ru/record/1977698',
   yandexMapsUrl:
     'https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2%2C%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%93.%D0%9A.%20%D0%9E%D1%80%D0%B4%D0%B6%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8%D0%B4%D0%B7%D0%B5%2C%201%D0%92',
   twoGisUrl:

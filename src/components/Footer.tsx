@@ -23,7 +23,7 @@ export function Footer() {
             <a href="#reviews">Отзывы</a>
             <a href="#faq">Вопросы</a>
             <a href="#contacts">Контакты</a>
-            <a href={STUDIO_INFO.dikidiUrl} target="_blank" rel="noopener noreferrer">
+            <a href={STUDIO_INFO.dikidiUrl}>
               Онлайн-запись DIKIDI
             </a>
           </nav>

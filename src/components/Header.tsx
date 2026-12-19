@@ -2,10 +2,6 @@ import { useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 
-interface HeaderProps {
-  onOpenBooking: (serviceLabel?: string) => void;
-}
-
 const NAV_LINKS = [
   { href: '#services', label: 'Услуги' },
   { href: '#about', label: 'О нас' },
@@ -15,7 +11,7 @@ const NAV_LINKS = [
   { href: '#contacts', label: 'Контакты' },
 ];
 
-export function Header({ onOpenBooking }: HeaderProps) {
+export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -39,13 +35,12 @@ export function Header({ onOpenBooking }: HeaderProps) {
             <Phone size={15} />
             <span>{STUDIO_INFO.phoneDisplay}</span>
           </a>
-          <button
-            type="button"
+          <a
+            href={STUDIO_INFO.dikidiUrl}
             className="btn btn-primary header-cta"
-            onClick={() => onOpenBooking()}
           >
             Записаться
-          </button>
+          </a>
           <button
             type="button"
             className="mobile-menu-btn"
@@ -71,16 +66,13 @@ export function Header({ onOpenBooking }: HeaderProps) {
         <a href={STUDIO_INFO.phoneHref} style={{ fontWeight: 600 }}>
           {STUDIO_INFO.phoneDisplay}
         </a>
-        <button
-          type="button"
+        <a
+          href={STUDIO_INFO.dikidiUrl}
           className="btn btn-primary"
-          onClick={() => {
-            setMobileOpen(false);
-            onOpenBooking();
-          }}
+          onClick={() => setMobileOpen(false)}
         >
           Записаться онлайн
-        </button>
+        </a>
       </div>
     </header>
   );

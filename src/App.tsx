@@ -22,16 +22,16 @@ export function App() {
 
   return (
     <>
-      <Header onOpenBooking={handleOpenBooking} />
+      <Header />
       <main>
-        <Hero onOpenBooking={handleOpenBooking} />
+        <Hero />
         <ServiceGallery onOpenBooking={handleOpenBooking} />
         <AboutBrand />
         <PricingSection onOpenBooking={handleOpenBooking} />
         <MembershipSection onOpenBooking={handleOpenBooking} />
         <ProcessAndCare />
         <ReviewsAndFaq />
-        <ContactsSection onOpenBooking={handleOpenBooking} />
+        <ContactsSection />
       </main>
       <Footer />
       <BookingModal

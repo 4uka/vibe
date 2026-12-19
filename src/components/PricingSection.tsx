@@ -264,8 +264,6 @@ export function PricingSection({ onOpenBooking }: PricingSectionProps) {
           </span>
           <a
             href={STUDIO_INFO.dikidiUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             style={{ fontWeight: 600, textDecoration: 'underline' }}
           >
             Открыть прайс и окна в DIKIDI →

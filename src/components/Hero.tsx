@@ -1,11 +1,7 @@
 import { MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 
-interface HeroProps {
-  onOpenBooking: (serviceLabel?: string) => void;
-}
-
-export function Hero({ onOpenBooking }: HeroProps) {
+export function Hero() {
   return (
     <section id="top" className="hero">
       <div className="container hero-grid">
@@ -25,14 +21,13 @@ export function Hero({ onOpenBooking }: HeroProps) {
           </p>
 
           <div className="hero-cta-row">
-            <button
-              type="button"
+            <a
+              href={STUDIO_INFO.dikidiUrl}
               className="btn btn-primary"
-              onClick={() => onOpenBooking()}
             >
               <span>Записаться онлайн</span>
               <ArrowUpRight size={17} />
-            </button>
+            </a>
             <a href="#pricing" className="btn btn-outline">
               Рассчитать стоимость
             </a>

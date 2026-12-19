@@ -2,11 +2,7 @@ import { useState } from 'react';
 import { CalendarCheck, Check, Clock, Copy, MapPin, Phone } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 
-interface ContactsSectionProps {
-  onOpenBooking: (serviceLabel?: string) => void;
-}
-
-export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
+export function ContactsSection() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyPhone = async () => {
@@ -78,15 +74,14 @@ export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <button
-                type="button"
+              <a
+                href={STUDIO_INFO.dikidiUrl}
                 className="btn btn-blush"
                 style={{ width: '100%' }}
-                onClick={() => onOpenBooking()}
               >
                 <CalendarCheck size={18} />
                 <span>Записаться онлайн в DIKIDI</span>
-              </button>
+              </a>
 
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <a
