@@ -102,12 +102,13 @@ export function getDikidiRecordUrl(serviceId?: number): string {
 
 export const VK_SERVICE_CARDS: VkServiceCard[] = [
   {
-    id: 'body-full',
-    title: 'Тело полностью',
-    subtitle: 'Максимальный уход и гладкость без компромиссов',
-    image: './vk-cards/body-full.webp',
-    priceFrom: 'от 4 500 ₽',
-    duration: '75–90 мин',
+    id: 'complex-xl',
+    title: 'Комплекс XL',
+    subtitle: 'Подмышки, бикини тотал и ноги полностью',
+    image: './vk-cards/complex-xl.webp',
+    priceFrom: '3 500 ₽',
+    duration: '60 мин',
+    dikidiServiceId: 22549302,
   },
   {
     id: 'legs-full',
@@ -134,7 +135,6 @@ export const VK_SERVICE_CARDS: VkServiceCard[] = [
     image: './vk-cards/arms-elbow.webp',
     priceFrom: '800 ₽',
     duration: '30 мин',
-    isDarkGraphic: true,
     dikidiServiceId: 22930724,
   },
 ];

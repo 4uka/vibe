@@ -35,7 +35,7 @@ export function ServiceGallery({ onOpenBooking }: ServiceGalleryProps) {
                   src={card.image}
                   alt={`${card.title} — лазерная эпиляция в студии Вайб`}
                   width={640}
-                  height={824}
+                  height={640}
                   loading="lazy"
                   decoding="async"
                 />

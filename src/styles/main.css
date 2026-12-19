@@ -563,7 +563,7 @@ button {
 
 .vk-card-media {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background-color: var(--charcoal);
 }
