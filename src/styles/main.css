@@ -1704,22 +1704,23 @@ button {
   margin-top: 6px;
 }
 
-.vibe-popup-links a {
+.vibe-map-canvas .vibe-popup-links a {
   flex: 1;
   text-align: center;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: var(--radius-pill);
   background-color: var(--charcoal);
-  color: var(--bg-cream);
-  font-size: 11.5px;
+  color: var(--bg-cream) !important;
+  font-size: 12px;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--transition);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
 }
 
-.vibe-popup-links a:hover {
+.vibe-map-canvas .vibe-popup-links a:hover {
   background-color: var(--charcoal-deep);
-  color: var(--blush);
+  color: var(--blush) !important;
 }
 
 .vibe-map-floating-route {
