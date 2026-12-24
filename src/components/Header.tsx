@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 
+interface HeaderProps {
+  onOpenDikidi: () => void;
+}
+
 const NAV_LINKS = [
   { href: '#services', label: 'Услуги' },
   { href: '#about', label: 'О нас' },
@@ -11,7 +15,7 @@ const NAV_LINKS = [
   { href: '#contacts', label: 'Контакты' },
 ];
 
-export function Header() {
+export function Header({ onOpenDikidi }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -38,6 +42,10 @@ export function Header() {
           <a
             href={STUDIO_INFO.dikidiUrl}
             className="btn btn-primary header-cta"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenDikidi();
+            }}
           >
             Записаться
           </a>
@@ -69,7 +77,11 @@ export function Header() {
         <a
           href={STUDIO_INFO.dikidiUrl}
           className="btn btn-primary"
-          onClick={() => setMobileOpen(false)}
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileOpen(false);
+            onOpenDikidi();
+          }}
         >
           Записаться онлайн
         </a>

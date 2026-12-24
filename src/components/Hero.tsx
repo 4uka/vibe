@@ -1,7 +1,11 @@
 import { MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 
-export function Hero() {
+interface HeroProps {
+  onOpenDikidi: () => void;
+}
+
+export function Hero({ onOpenDikidi }: HeroProps) {
   return (
     <section id="top" className="hero">
       <div className="container hero-grid">
@@ -24,6 +28,10 @@ export function Hero() {
             <a
               href={STUDIO_INFO.dikidiUrl}
               className="btn btn-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenDikidi();
+              }}
             >
               <span>Записаться онлайн</span>
               <ArrowUpRight size={17} />

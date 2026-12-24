@@ -10,37 +10,59 @@ import { ReviewsAndFaq } from './components/ReviewsAndFaq';
 import { ContactsSection } from './components/ContactsSection';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
+import { DikidiWidgetModal } from './components/DikidiWidgetModal';
 
 export function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
   const [selectedServiceId, setSelectedServiceId] = useState<number | undefined>(undefined);
 
-  const handleOpenBooking = (serviceLabel = '', dikidiServiceId?: number) => {
+  const [dikidiOpen, setDikidiOpen] = useState(false);
+  const [dikidiServiceId, setDikidiServiceId] = useState<number | undefined>(undefined);
+  const [dikidiServiceLabel, setDikidiServiceLabel] = useState('');
+
+  const handleOpenBooking = (serviceLabel = '', serviceId?: number) => {
     setSelectedService(serviceLabel);
-    setSelectedServiceId(dikidiServiceId);
+    setSelectedServiceId(serviceId);
     setBookingOpen(true);
+  };
+
+  const handleOpenDikidi = (serviceId?: number, serviceLabel = '') => {
+    setBookingOpen(false);
+    setDikidiServiceId(serviceId);
+    setDikidiServiceLabel(serviceLabel);
+    setDikidiOpen(true);
   };
 
   return (
     <>
-      <Header />
+      <Header onOpenDikidi={() => handleOpenDikidi()} />
       <main>
-        <Hero />
+        <Hero onOpenDikidi={() => handleOpenDikidi()} />
         <ServiceGallery onOpenBooking={handleOpenBooking} />
         <AboutBrand />
-        <PricingSection onOpenBooking={handleOpenBooking} />
+        <PricingSection
+          onOpenBooking={handleOpenBooking}
+          onOpenDikidi={() => handleOpenDikidi()}
+        />
         <MembershipSection onOpenBooking={handleOpenBooking} />
         <ProcessAndCare />
         <ReviewsAndFaq />
-        <ContactsSection />
+        <ContactsSection onOpenDikidi={() => handleOpenDikidi()} />
       </main>
-      <Footer />
+      <Footer onOpenDikidi={() => handleOpenDikidi()} />
       <BookingModal
         isOpen={bookingOpen}
         initialService={selectedService}
         dikidiServiceId={selectedServiceId}
+        onOpenDikidi={handleOpenDikidi}
         onClose={() => setBookingOpen(false)}
+      />
+      <DikidiWidgetModal
+        isOpen={dikidiOpen}
+        serviceId={dikidiServiceId}
+        serviceLabel={dikidiServiceLabel}
+        onClose={() => setDikidiOpen(false)}
       />
     </>
   );

@@ -1,15 +1,22 @@
 import { useEffect } from 'react';
 import { ArrowUpRight, MessageCircle, Phone, Send, X } from 'lucide-react';
-import { getDikidiProfileUrl, getDikidiRecordUrl, STUDIO_INFO } from '../data/studio';
+import { getDikidiProfileUrl, STUDIO_INFO } from '../data/studio';
 
 interface BookingModalProps {
   isOpen: boolean;
   initialService: string;
   dikidiServiceId?: number;
+  onOpenDikidi: (serviceId?: number, serviceLabel?: string) => void;
   onClose: () => void;
 }
 
-export function BookingModal({ isOpen, initialService, dikidiServiceId, onClose }: BookingModalProps) {
+export function BookingModal({
+  isOpen,
+  initialService,
+  dikidiServiceId,
+  onOpenDikidi,
+  onClose,
+}: BookingModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -34,7 +41,6 @@ export function BookingModal({ isOpen, initialService, dikidiServiceId, onClose 
   const whatsappUrl = `https://wa.me/${STUDIO_INFO.whatsappPhone}?text=${encodeURIComponent(messageText)}`;
 
   const dikidiHref = getDikidiProfileUrl(dikidiServiceId);
-  const dikidiRecordUrl = getDikidiRecordUrl(dikidiServiceId);
 
   return (
     <div
@@ -86,20 +92,8 @@ export function BookingModal({ isOpen, initialService, dikidiServiceId, onClose 
           className="btn btn-primary"
           style={{ width: '100%', marginTop: 16 }}
           onClick={(e) => {
-            if (window.dikidi?.openModal) {
-              e.preventDefault();
-              e.stopPropagation();
-              onClose();
-              window.setTimeout(() => {
-                window.dikidi?.openModal?.(dikidiRecordUrl, {
-                  home: '0',
-                  start: '3',
-                  mode: 'website',
-                  backdrop: '1',
-                  domain: 'dikidi.ru',
-                });
-              }, 30);
-            }
+            e.preventDefault();
+            onOpenDikidi(dikidiServiceId, initialService);
           }}
         >
           <span>

@@ -10,13 +10,14 @@ import {
 
 interface PricingSectionProps {
   onOpenBooking: (serviceLabel?: string, dikidiServiceId?: number) => void;
+  onOpenDikidi: () => void;
 }
 
 function formatPrice(val: number): string {
   return `${val.toLocaleString('ru-RU')} ₽`;
 }
 
-export function PricingSection({ onOpenBooking }: PricingSectionProps) {
+export function PricingSection({ onOpenBooking, onOpenDikidi }: PricingSectionProps) {
   const [tab, setTab] = useState<'complexes' | 'zones'>('complexes');
   const [selectedIds, setSelectedIds] = useState<string[]>(['underarms', 'bikini-total']);
 
@@ -272,6 +273,10 @@ export function PricingSection({ onOpenBooking }: PricingSectionProps) {
           <a
             href={STUDIO_INFO.dikidiUrl}
             style={{ fontWeight: 600, textDecoration: 'underline' }}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenDikidi();
+            }}
           >
             Открыть прайс и окна в DIKIDI →
           </a>

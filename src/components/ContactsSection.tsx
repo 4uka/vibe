@@ -3,7 +3,11 @@ import { CalendarCheck, Check, Clock, Copy, MapPin, Phone } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studio';
 import { StudioMap } from './StudioMap';
 
-export function ContactsSection() {
+interface ContactsSectionProps {
+  onOpenDikidi: () => void;
+}
+
+export function ContactsSection({ onOpenDikidi }: ContactsSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyPhone = async () => {
@@ -79,6 +83,10 @@ export function ContactsSection() {
                 href={STUDIO_INFO.dikidiUrl}
                 className="btn btn-blush"
                 style={{ width: '100%' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenDikidi();
+                }}
               >
                 <CalendarCheck size={18} />
                 <span>Записаться онлайн в DIKIDI</span>

@@ -1,6 +1,10 @@
 import { STUDIO_INFO } from '../data/studio';
 
-export function Footer() {
+interface FooterProps {
+  onOpenDikidi: () => void;
+}
+
+export function Footer({ onOpenDikidi }: FooterProps) {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -23,7 +27,13 @@ export function Footer() {
             <a href="#reviews">Отзывы</a>
             <a href="#faq">Вопросы</a>
             <a href="#contacts">Контакты</a>
-            <a href={STUDIO_INFO.dikidiUrl}>
+            <a
+              href={STUDIO_INFO.dikidiUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenDikidi();
+              }}
+            >
               Онлайн-запись DIKIDI
             </a>
           </nav>
